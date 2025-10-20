@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Приклад селекторів CSS</title>
+  <style>
+    /* 1. Простi селектори */
+    body {
+      font-family: Arial, sans-serif;
+    }
+    h1 {
+      color: rgb(34, 34, 182); /* селектор тега (елемента) */
+    }
+    .note {
+      background-color: yellow; /* селектор класу */
+    }
+    #main-title {
+      text-decoration: underline; /* селектор id */
+    }
+    * {
+      margin: 0;
+      padding: 0; /* універсальний селектор */
+    }
+
+    /* 2. Комбіновані селектори */
+    div p {
+      color: green; /* нащадок */
+    }
+    div > p {
+      font-style: italic; /* тільки прямий дочірній */
+    }
+    h2 + p {
+      color: red; /* сусід одразу після h2 */
+    }
+    h2 ~ p {
+      background: #eee; /* усі наступні сусіди */
+    }
+    h2, h3 {
+      font-weight: bold; /* групування */
+    }
+
+    /* 3. Атрибутні селектори */
+    a[target] {
+      color: orange; /* наявність атрибуту */
+    }
+    a[href^="https"] {
+      font-weight: bold; /* починається з https */
+    }
+    img[src$=".png"] {
+      border: 2px solid blue; /* закінчується на .png */
+    }
+    [class~="highlight"] {
+      border: 1px dashed red; /* клас серед інших */
+    }
+
+    /* 4. Псевдокласи */
+    a:hover {
+      color: purple;
+    }
+    li:first-child {
+      font-weight: bold;
+    }
+    li:nth-child(2) {
+      color: teal;
+    }
+
+    /* 5. Псевдоелементи */
+    p::before {
+      content: "👉 ";
+    }
+    p::after {
+      content: " ✅";
+    }
+
+    /* 6. Сучасні селектори */
+    :is(h4, h5) {
+      color: darkorange;
+    }
+    :not(.note) {
+      font-size: 14px;
+    }
+    article:has(img) {
+      border: 2px solid gray;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="main-title">Селектори CSS</h1>
+  <p class="note">Цей абзац має клас "note".</p>
+
+  <div>
+    <p>Абзац усередині div (нащадок + дочірній).</p>
+    <section>
+      <p>Абзац у вкладеній секції (нащадок, але не прямий).</p>
+    </section>
+  </div>
+
+  <h2>Заголовок H2</h2>
+  <p>Цей абзац одразу після H2.</p>
+  <p>А це ще один абзац після H2.</p>
+
+  <h3>Заголовок H3</h3>
+
+  <ul>
+    <li>Перший елемент списку</li>
+    <li>Другий елемент списку</li>
+    <li>Третій елемент списку</li>
+  </ul>
+
+  <p class="text highlight">Текст із кількома класами (один з них — highlight).</p>
+
+  <a href="https://example.com" target="_blank">Зовнішнє посилання</a><br>
+  <a href="/local-page.html">Локальне посилання</a>
+
+  <img src="logo.png" alt="Логотип">
+
+  <article>
+    <h4>Стаття з картинкою</h4>
+    <img src="photo.png" alt="Фото">
+  </article>
+
+</body>
+</html>

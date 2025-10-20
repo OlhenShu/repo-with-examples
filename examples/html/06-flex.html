@@ -1,0 +1,91 @@
+<!DOCTYPE html> 
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Grid Layout - Приклад гріда</title>
+ <link rel="stylesheet" href="/examples/css/01-flexbox.css">
+</head>
+<body>
+    <!-- 1. Базовий Flex контейнер -->
+<div class="flex-container">
+    <div class="flex-item">Елемент 1</div>
+    <div class="flex-item">Елемент 2</div>
+    <div class="flex-item">Елемент 3</div>
+</div>
+
+<!-- 2. Центрування елементу -->
+<div class="center-container">
+    <div class="centered-item">Центрований елемент</div>
+</div>
+
+<!-- 3. Навігаційне меню з Flexbox -->
+<nav class="navbar">
+    <div class="logo">Логотип</div>
+    <ul class="nav-links">
+        <li><a href="#">Головна</a></li>
+        <li><a href="#">Про нас</a></li>
+        <li><a href="#">Контакти</a></li>
+    </ul>
+</nav>
+
+<!-- 4. Flex напрямок -->
+<div class="flex-column">
+    <div class="flex-item">Колонка 1</div>
+    <div class="flex-item">Колонка 2</div>
+    <div class="flex-item">Колонка 3</div>
+</div>
+<div class="flex-row-reverse">
+    <div class="flex-item">Зворотній 1</div>
+    <div class="flex-item">Зворотній 2</div>
+    <div class="flex-item">Зворотній 3</div>
+</div>
+
+<!-- 5. Flex wrap -->
+<div class="flex-wrap-container">
+    <div class="wrap-item">Wrap 1</div>
+    <div class="wrap-item">Wrap 2</div>
+    <div class="wrap-item">Wrap 3</div>
+    <div class="wrap-item">Wrap 4</div>
+    <div class="wrap-item">Wrap 5</div>
+    <div class="wrap-item">Wrap 6</div>
+</div>
+
+<!-- 6. Flex grow, shrink, basis -->
+<div class="flex-properties">
+    <div class="grow-item">flex-grow: 2</div>
+    <div class="shrink-item">flex-shrink: 2</div>
+    <div class="basis-item">flex-basis: 200px</div>
+</div>
+
+<!-- 7. Align-self -->
+<div class="align-container">
+    <div class="align-start">align-self: flex-start</div>
+    <div class="align-center">align-self: center</div>
+    <div class="align-end">align-self: flex-end</div>
+    <div class="align-stretch">align-self: stretch</div>
+</div>
+
+<!-- 8. Кнопкова група -->
+<div class="button-group">
+    <button>Кнопка 1</button>
+    <button class="active">Кнопка 2</button>
+    <button>Кнопка 3</button>
+</div>
+
+<!-- 9. Картка з Flexbox -->
+<div class="card">
+    <div class="card-image">Зображення</div>
+    <div class="card-content">
+        <div>
+            <div class="card-title">Заголовок картки</div>
+            <div class="card-text">Опис картки. Тут може бути будь-який текст для демонстрації flexbox.</div>
+        </div>
+        <div class="card-actions">
+            <button>Детальніше</button>
+            <button class="primary">Купити</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

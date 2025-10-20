@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Forms - Приклад форм</title>
+</head>
+<body>
+    <header>
+        <h1>Приклади HTML форм</h1>
+    </header>
+
+    <main>
+        <section>
+            <h2>Форма реєстрації</h2>
+            <form action="#" method="post" id="registration-form">
+                <fieldset>
+                    <legend>Особиста інформація</legend>
+                    
+                    <div>
+                        <label for="first-name">Ім'я *</label>
+                        <input type="text" id="first-name" name="firstName" required 
+                               placeholder="Введіть ваше ім'я">
+                    </div>
+
+                    <div>
+                        <label for="last-name">Прізвище *</label>
+                        <input type="text" id="last-name" name="lastName" required 
+                               placeholder="Введіть ваше прізвище">
+                    </div>
+
+                    <div>
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required 
+                               placeholder="example@email.com">
+                    </div>
+
+                    <div>
+                        <label for="phone">Телефон</label>
+                        <input type="tel" id="phone" name="phone" 
+                               placeholder="+380XXXXXXXXX">
+                    </div>
+
+                    <div>
+                        <label for="birthdate">Дата народження</label>
+                        <input type="date" id="birthdate" name="birthdate">
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Налаштування акаунту</legend>
+                    
+                    <div>
+                        <label for="username">Ім'я користувача *</label>
+                        <input type="text" id="username" name="username" required 
+                               minlength="3" maxlength="20" 
+                               placeholder="Мінімум 3 символи">
+                    </div>
+
+                    <div>
+                        <label for="password">Пароль *</label>
+                        <input type="password" id="password" name="password" required 
+                               minlength="8" placeholder="Мінімум 8 символів">
+                    </div>
+
+                    <div>
+                        <label for="confirm-password">Підтвердіть пароль *</label>
+                        <input type="password" id="confirm-password" name="confirmPassword" required>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Інтереси</legend>
+                    
+                    <div>
+                        <label for="programming-level">Рівень програмування</label>
+                        <select id="programming-level" name="programmingLevel">
+                            <option value="">Оберіть рівень</option>
+                            <option value="beginner">Початковий</option>
+                            <option value="intermediate">Середній</option>
+                            <option value="advanced">Просунутий</option>
+                            <option value="expert">Експерт</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <fieldset>
+                            <legend>Мови програмування (можна обрати кілька)</legend>
+                            <div>
+                                <input type="checkbox" id="javascript" name="languages[]" value="javascript">
+                                <label for="javascript">JavaScript</label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="typescript" name="languages[]" value="typescript">
+                                <label for="typescript">TypeScript</label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="python" name="languages[]" value="python">
+                                <label for="python">Python</label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="java" name="languages[]" value="java">
+                                <label for="java">Java</label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div>
+                        <fieldset>
+                            <legend>Тип курсу</legend>
+                            <div>
+                                <input type="radio" id="frontend" name="courseType" value="frontend">
+                                <label for="frontend">Frontend розробка</label>
+                            </div>
+                            <div>
+                                <input type="radio" id="backend" name="courseType" value="backend">
+                                <label for="backend">Backend розробка</label>
+                            </div>
+                            <div>
+                                <input type="radio" id="fullstack" name="courseType" value="fullstack">
+                                <label for="fullstack">Full Stack</label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div>
+                        <label for="bio">Розкажіть про себе</label>
+                        <textarea id="bio" name="bio" rows="4" cols="50" 
+                                  placeholder="Коротка інформація про ваш досвід та інтереси..."></textarea>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Умови та згода</legend>
+                    
+                    <div>
+                        <input type="checkbox" id="terms" name="acceptTerms" required>
+                        <label for="terms">Я погоджуюся з <a href="#">умовами користування</a> *</label>
+                    </div>
+
+                    <div>
+                        <input type="checkbox" id="newsletter" name="newsletter">
+                        <label for="newsletter">Хочу отримувати новини та оновлення</label>
+                    </div>
+                </fieldset>
+
+                <div>
+                    <button type="submit">Зареєструватися</button>
+                    <button type="reset">Очистити форму</button>
+                </div>
+            </form>
+        </section>
+
+        <section>
+            <h2>Приклад простої форми зворотного зв'язку</h2>
+            <form action="#" method="post">
+                <div>
+                    <label for="contact-name">Ваше ім'я</label>
+                    <input type="text" id="contact-name" name="contactName" required>
+                </div>
+
+                <div>
+                    <label for="contact-email">Email</label>
+                    <input type="email" id="contact-email" name="contactEmail" required>
+                </div>
+
+                <div>
+                    <label for="subject">Тема повідомлення</label>
+                    <input type="text" id="subject" name="subject" required>
+                </div>
+
+                <div>
+                    <label for="message">Повідомлення</label>
+                    <textarea id="message" name="message" required 
+                              placeholder="Введіть ваше повідомлення..."></textarea>
+                </div>
+
+                <button type="submit">Відправити</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>Приклад демонструє різні типи form елементів та атрибути валідації HTML5</p>
+    </footer>
+</body>
+</html>

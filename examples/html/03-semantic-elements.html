@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Семантичні елементи HTML5</title>
+</head>
+<body>
+    <header>
+        <h1>Семантичні елементи HTML5</h1>
+        <p>Демонстрація використання семантичних тегів для структурування контенту</p>
+    </header>
+
+    <nav>
+        <h2>Навігація по сторінці</h2>
+        <ol>
+            <li><a href="#intro">Вступ</a></li>
+            <li><a href="#articles">Статті</a></li>
+            <li><a href="#news">Новини</a></li>
+            <li><a href="#contact">Контакти</a></li>
+        </ol>
+    </nav>
+
+    <main>
+        <section id="intro">
+            <header>
+                <h2>Вступ до семантичної розмітки</h2>
+                <p>Опубліковано: <time datetime="2025-09-24T10:00">24 вересня 2025, 10:00</time></p>
+            </header>
+            
+            <p>Семантичні елементи HTML5 дозволяють створювати більш структурований та зрозумілий код.</p>
+            
+            <details>
+                <summary>Чому важливо використовувати семантичні елементи?</summary>
+                <p>Семантичні елементи покращують:</p>
+                <ul>
+                    <li>Доступність для користувачів з обмеженнями</li>
+                    <li>SEO оптимізацію</li>
+                    <li>Читабельність коду</li>
+                    <li>Підтримку скрін-рідерів</li>
+                </ul>
+            </details>
+        </section>
+
+        <section id="articles">
+            <header>
+                <h2>Останні статті</h2>
+            </header>
+
+            <article>
+                <header>
+                    <h3>Що нового в CSS Grid</h3>
+                    <address>
+                        Автор: <a href="mailto:author@example.com">Іван Петренко</a>
+                    </address>
+                    <time datetime="2025-09-20" pubdate>20 вересня 2025</time>
+                </header>
+
+                <p>CSS Grid Layout є потужним інструментом для створення складних макетів...</p>
+                
+                <figure>
+                    <figcaption>Приклад CSS Grid макету</figcaption>
+                    <pre><code>
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+                    </code></pre>
+                </figure>
+
+                <p>Більше про можливості Grid Layout читайте в наступних розділах.</p>
+
+                <footer>
+                    <p>Теги: <mark>CSS</mark>, <mark>Layout</mark>, <mark>Grid</mark></p>
+                </footer>
+            </article>
+
+            <article>
+                <header>
+                    <h3>JavaScript ES2024: Нові можливості</h3>
+                    <address>
+                        Автор: <a href="mailto:maria@example.com">Марія Коваленко</a>
+                    </address>
+                    <time datetime="2025-09-18" pubdate>18 вересня 2025</time>
+                </header>
+
+                <p>Нова версія ECMAScript принесла багато корисних функцій...</p>
+                
+                <blockquote cite="https://tc39.es/ecma262/">
+                    <p>ECMAScript® 2024 Language Specification</p>
+                    <footer>— <cite>TC39 Committee</cite></footer>
+                </blockquote>
+
+                <p>Найважливіші нововведення включають:</p>
+                <dl>
+                    <dt>Array.prototype.with()</dt>
+                    <dd>Метод для створення нового масиву зі зміненим елементом</dd>
+                    
+                    <dt>Array.prototype.toSpliced()</dt>
+                    <dd>Immutable версія методу splice()</dd>
+                    
+                    <dt>Object.groupBy()</dt>
+                    <dd>Групування об'єктів за певним критерієм</dd>
+                </dl>
+
+                <footer>
+                    <p>Теги: <mark>JavaScript</mark>, <mark>ES2024</mark>, <mark>Features</mark></p>
+                </footer>
+            </article>
+        </section>
+
+        <aside id="news">
+            <header>
+                <h2>Швидкі новини</h2>
+            </header>
+            
+            <section>
+                <h3>Оновлення курсу</h3>
+                <p>До курсу додані нові матеріали з React 18 та Next.js 14.</p>
+                <time datetime="2025-09-23">23.09.2025</time>
+            </section>
+
+            <section>
+                <h3>Вебінар</h3>
+                <p>Запрошуємо на вебінар "Сучасний Frontend 2025" <time datetime="2025-10-01T18:00">1 жовтня о 18:00</time>.</p>
+            </section>
+        </aside>
+    </main>
+
+    <section id="contact">
+        <header>
+            <h2>Контактна інформація</h2>
+        </header>
+        
+        <address>
+            <p>Навчальний центр веб-розробки</p>
+            <p>Email: <a href="mailto:info@webcourse.ua">info@webcourse.ua</a></p>
+            <p>Телефон: <a href="tel:+380501234567">+38 (050) 123-45-67</a></p>
+            <p>Адреса: м. Київ, вул. Хрещатик, 1</p>
+        </address>
+    </section>
+
+    <footer>
+        <p><small>&copy; 2025 Курс веб-розробки. Всі права захищені.</small></p>
+        <p><small>Останнє оновлення: <time datetime="2025-09-24T15:30">24 вересня 2025, 15:30</time></small></p>
+    </footer>
+
+    <!-- Приклади менш використовуваних семантичних елементів -->
+    <dialog id="example-dialog">
+        <form method="dialog">
+            <p>Це приклад модального вікна з використанням елемента dialog</p>
+            <button type="submit">Закрити</button>
+        </form>
+    </dialog>
+</body>
+</html>

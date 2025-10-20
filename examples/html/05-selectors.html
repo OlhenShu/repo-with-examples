@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Візуальна шпаргалка селекторів CSS</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      /* slate-900 */
+      --card: #111827cc;
+      /* gray-900/80 */
+      --muted: #94a3b8;
+      /* slate-400 */
+      --text: #e5e7eb;
+      /* gray-200 */
+      --accent: #22d3ee;
+      /* cyan-400 */
+      --accent2: #a78bfa;
+      /* violet-400 */
+      --ok: #34d399;
+      /* green-400 */
+      --warn: #fbbf24;
+      /* amber-300 */
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      margin: 0;
+      font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 20% -10%, #1f2937 0%, #0b1022 60%, #04060f 100%), var(--bg);
+      padding: 32px;
+    }
+
+    header {
+      max-width: 1000px;
+      margin: 0 auto 24px auto
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 28px;
+      letter-spacing: .3px
+    }
+
+    .subtitle {
+      color: var(--muted)
+    }
+
+    .grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr))
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02));
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 16px;
+      padding: 14px 14px 12px 14px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
+    }
+
+    .head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px
+    }
+
+    .chip {
+      font-size: 12px;
+      color: #0a0a0a;
+      background: var(--accent);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700
+    }
+
+    .chip.alt {
+      background: var(--accent2)
+    }
+
+    .sel {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 12px;
+      color: #d1fae5;
+      background: #064e3b;
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 6px
+    }
+
+    .desc {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 6px 0 10px
+    }
+
+    .stage {
+      background: #0b1226;
+      border: 1px dashed rgba(255, 255, 255, .15);
+      border-radius: 12px;
+      padding: 12px;
+      min-height: 74px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: flex-start
+    }
+
+    .el {
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      background: rgba(255, 255, 255, .04)
+    }
+
+    .el small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 4px
+    }
+
+    .note {
+      background: #fde68a22;
+      border-color: #f59e0b55
+    }
+
+    .highlight {
+      outline: 2px dashed var(--warn)
+    }
+
+    /* ===== 1. Прості селектори ===== */
+    /* tag */
+    article p {
+      margin: 0
+    }
+
+    p {
+      color: #c7d2fe;
+    }
+
+    /* селектор елемента */
+    /* .class */
+    .note {
+      background: #fbbf241a;
+    }
+
+    /* #id */
+    #hero {
+      border: 1px solid #22d3ee77;
+    }
+
+    /* * */
+    * {
+      scrollbar-color: #94a3b8 #0b1026;
+    }
+
+    /* ===== 2. Комбінатори ===== */
+    .wrap p {
+      color: #86efac;
+    }
+
+    /* нащадок */
+    .wrap>p {
+      fontStyle: italic;
+    }
+
+    /* дочірній */
+    .after-h2+p {
+      color: #f472b6;
+    }
+
+    /* сусідній */
+    .after-h2~p.more {
+      opacity: .85;
+    }
+
+    /* загальні сусіди */
+
+    /* ===== 3. Атрибутні ===== */
+    a[target] {
+      text-decoration: underline;
+    }
+
+    a[href^="https"] {
+      font-weight: 700;
+    }
+
+    img[src$=".png"] {
+      outline: 2px solid #60a5fa;
+    }
+
+    [data-tag~="active"] {
+      background: #22c55e22;
+      border-color: #22c55e66;
+    }
+
+    [lang|="en"] {
+      border-left: 4px solid #f472b6;
+      padding-left: 4px
+    }
+
+    /* ===== 4. Псевдокласи ===== */
+    .stage a:hover {
+      color: #22d3ee;
+    }
+
+    ul.demo>li:first-child {
+      font-weight: 700;
+    }
+
+    ul.demo>li:nth-child(2) {
+      color: #93c5fd;
+    }
+
+    input.demo:focus {
+      outline: 2px solid var(--accent)
+    }
+
+    /* ===== 5. Псевдоелементи ===== */
+    blockquote::before {
+      content: "“";
+      font-size: 24px;
+      margin-right: 4px;
+      opacity: .6
+    }
+
+    blockquote::after {
+      content: "”";
+      font-size: 24px;
+      margin-left: 4px;
+      opacity: .6
+    }
+
+    .firstline::first-line {
+      text-transform: uppercase;
+      letter-spacing: .5px
+    }
+
+    /* ===== 6. Сучасні ===== */
+    :is(h4, h5).title {
+      color: #fde68a
+    }
+
+    :where(.scope p) {
+      margin: 0
+    }
+
+    .scope p:not(.keep) {
+      opacity: .9
+    }
+
+    .has-demo:has(img) {
+      border: 1px solid #a78bfa88;
+      padding: 8px;
+      border-radius: 10px
+    }
+
+    /* невеличка легенда внизу */
+    footer {
+      max-width: 1000px;
+      margin: 22px auto 0 auto;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    code {
+      background: rgba(255, 255, 255, .08);
+      padding: 2px 6px;
+      border-radius: 6px
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Візуальна шпаргалка селекторів CSS</h1>
+    <div class="subtitle">Приклади з реальними елементами на одній сторінці. Наведи, клацай, фокусуй — і дивись, як
+      працюють селектори.</div>
+  </header>
+
+  <section class="grid">
+    <!-- 1. Прості селектори -->
+    <div class="card">
+      <div class="head"><span class="chip">Прості</span><span class="sel">p</span></div>
+      <div class="desc">Селектор елемента: стилізує всі <code>&lt;p&gt;</code>.</div>
+      <div class="stage">
+        <p class="el">Я — абзац p <small>(синій відтінок)</small></p>
+        <div class="el">Я — div</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="head"><span class="chip">Прості</span><span class="sel">.note</span></div>
+      <div class="desc">Селектор класу: будь-який елемент з класом <code>note</code>.</div>
+      <div class="stage">
+        <div class="el note">.note усередині div</div>
+        <p class="el">звичайний p</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="head"><span class="chip">Прості</span><span class="sel">#hero</span></div>
+      <div class="desc">Селектор ID: лише елемент з унікальним <code>id</code>.</div>
+      <div class="stage">
+        <div id="hero" class="el">#hero — маю блакитну рамку</div>
+        <div class="el">інший блок</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="head"><span class="chip">Комбінатори</span><span class="sel">.wrap p</span><span class="sel">.wrap
+          &gt; p</span></div>
+      <div class="desc">Нащадок vs дочірній: усі <code>p</code> всередині .wrap та лише прямі діти.</div>
+      <div class="stage wrap">
+        <p class="el">прямий дочірній p <small>(зелений та курсив)</small></p>
+        <div class="el">
+          вкладений div
+          <p class="el">p глибше <small>(зелений, але не курсив)</small></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="head"><span class="chip">Комбінатори</span><span class="sel">h2 + p</span><span class="sel">h2 ~
+          p.more</span></div>
+      <div class="desc">Сусідній та загальні сусіди після <code>h2</code>.</div>
+      <div class="stage">
+        <h2 class="after-h2 el">H2</h2>
+        <p class="el">цей p одразу після h2 <small>(рожевий)</small></p>
+        <p class="el more">ще один p <small>(трохи прозорий)</small></p>
+      </div>
+    </div>
+
+    <!-- 3. Атрибутні -->
+    <div class="card">
+      <div class="head"><span class="chip">Атрибутні</span><span class="sel">a[target]</span><span
+          class="sel">a[href^="https"]</span></div>
+      <div class="desc">За наявністю та за префіксом значення атрибута.</div>
+      <div class="stage">
+        <a class="el" href="https://example.com" target="_blank">https зовнішнє</a>
+        <a class="el" href="/local">локальне посилання</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="head"><span class="chip">Атрибутні</span><span class="sel">img[src$=".png"]</span><span
+          class="sel">[data-tag~="active"]</span><span class="sel">[lang|="en"]</span></div>
+      <div class="desc">За суфіксом, цілим словом у списку та мовним префіксом.</div>
+      <div class="stage">
+        <img class="el" src="logo.png" alt="fake" width="64" height="32" />
+        <div class="el" data-tag="pill active">мітка active</div>
+        <p class="el" lang="en-US">English paragraph</p>
+      </div>
+    </div>
+
+    <!-- 4. Псевдокласи -->
+    <div class="card">
+      <div class="head"><span class="chip">Псевдокласи</span><span class="sel">:hover</span><span
+          class="sel">:first-child</span><span class="sel">:nth-child(2)</span><span class="sel">:focus</span></div>
+      <div class="desc">Стан елемента: наведення, позиція у списку, фокус.</div>
+      <div class="stage">
+        <a class="el" href="#">Наведи на мене</a>
+        <ul class="el demo" style="list-style:disc;padding-left:18px;margin:0">
+          <li>перший (жирний)</li>
+          <li>другий (синюватий)</li>
+          <li>третій</li>
+        </ul>
+        <input class="el demo" placeholder="Сфокусуй мене (Tab)" />
+      </div>
+    </div>
+
+    <!-- 5. Псевдоелементи -->
+    <div class="card">
+      <div class="head"><span class="chip">Псевдоелементи</span><span class="sel">::before</span><span
+          class="sel">::after</span><span class="sel">::first-line</span></div>
+      <div class="desc">Віртуальні частини елемента: додатковий контент та перший рядок.</div>
+      <div class="stage">
+        <blockquote class="el">цитата з лапками before/after</blockquote>
+        <p class="el firstline" style="max-width:260px">цей абзац демонструє ::first-line — перший рядок стане верхнім
+          регістром, що добре видно на вузькому блоці</p>
+      </div>
+    </div>
+
+    <!-- 6. Сучасні -->
+    <div class="card">
+      <div class="head"><span class="chip alt">Сучасні</span><span class="sel">:is()</span><span
+          class="sel">:where()</span><span class="sel">:not()</span><span class="sel">:has()</span></div>
+      <div class="desc">Потужні конструкції для скорочення, скидання специфічності, виключення та перевірки наявності
+        нащадків.</div>
+      <div class="stage scope has-demo">
+        <h4 class="title el">Заголовок h4 (через :is)</h4>
+        <p class="el keep">цей p з класом <code>keep</code> не знебарвлюється</p>
+        <p class="el">цей p підпадає під <code>:not(.keep)</code></p>
+        <img class="el" src="photo.png" alt="fake" width="64" height="40" />
+        <p class="el">контейнер має рамку, бо <code>:has(img)</code></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Порада: <code>:where()</code> має нульову специфічність — зручно для «м'яких» правил. <code>:has()</code>
+    підтримується в сучасних браузерах; перевіряй сумісність для старих версій.
+  </footer>
+</body>
+
+</html>

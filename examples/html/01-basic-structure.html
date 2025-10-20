@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Базова структура HTML</title>
+    <meta name="description" content="Приклад базової структури HTML сторінки">
+    <script src = "./js/scripts.js"></script>
+    <script>
+        function showAlert(name) {
+            alert(`Hello, ${name}! Ви натиснули кнопку.`);
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Заголовок сторінки</h1>
+
+        <button onclick="showAlert('Користувач')">Натисни мене</button>
+        <nav>
+            <ul>
+                <li><a href="#home">Головна</a></li>
+                <li><a href="#about">Про нас</a></li>
+                <li><a href="#contact">Контакти</a></li>
+            </ul>
+        </nav>
+    
+    </header>
+
+    <main>
+        <section id="home">
+            <h2>Головна секція</h2>
+            <p>Це приклад базової HTML структури з семантичними елементами.</p>
+            <p>Використовуємо теги header, nav, main, section, article, aside, footer.</p>
+        </section>
+
+        <article>
+            <h3>Стаття</h3>
+            <p>Цей елемент представляє самостійний вміст документа.</p>
+            <time datetime="2025-09-24">24 вересня 2025</time>
+        </article>
+
+        <aside>
+            <h4>Додаткова інформація</h4>
+            <p>Бічна панель з додатковою інформацією.</p>
+        </aside>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Курс веб-розробки. Всі права захищені.</p>
+    </footer>
+</body>
+</html>

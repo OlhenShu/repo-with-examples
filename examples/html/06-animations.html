@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CSS Анімації та Переходи — демо</title>
+
+  <link rel="stylesheet" href="/examples/css/04-animations.css" />  
+
+</head>
+<body>
+  <div class="container">
+    <h1>CSS Анімації та Переходи</h1>
+
+    <!-- 1. Базові переходи (Transitions) -->
+    <section>
+      <h2>1) Базові переходи (hover)</h2>
+      <p>Наведи курсор на блоки, щоб побачити <code>transition</code> ефекти.</p>
+
+      <div class="transition-examples">
+        <div>
+          <div class="transition-box color-transition">background-color</div>
+          <small>Колір фону плавно змінюється</small>
+        </div>
+
+        <div>
+          <div class="transition-box transform-transition">transform</div>
+          <small>Масштаб + обертання</small>
+        </div>
+
+        <div>
+          <div class="transition-box shadow-transition">box-shadow</div>
+          <small>Поява глибокої тіні</small>
+        </div>
+
+        <div>
+          <div class="transition-box combined-transition">all + cubic-bezier</div>
+          <small>Комбінація кількох властивостей</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2–3. Keyframe-анімації та приклади -->
+    <section>
+      <h2>2) Keyframe-анімації</h2>
+      <p>Нижче — приклади з <code>@keyframes</code>: пульсація, обертання, стрибки, тремтіння та рухомий градієнт.</p>
+
+      <div class="animation-examples">
+        <div class="animated-box pulse-box">pulse</div>
+        <div class="animated-box rotate-box">rotate</div>
+        <div class="animated-box bounce-box">bounce</div>
+        <div class="animated-box shake-box" title="Наведи, щоб затремтіло">shake (hover)</div>
+        <div class="animated-box gradient-box">gradient</div>
+      </div>
+    </section>
+
+    <!-- 4. Анімовані кнопки -->
+    <section>
+      <h2>3) Анімовані кнопки</h2>
+      <div class="animated-buttons">
+        <a href="#" class="btn btn-slide">Slide highlight</a>
+        <a href="#" class="btn btn-grow">Grow</a>
+        <a href="#" class="btn btn-fill">Fill</a>
+      </div>
+    </section>
+
+    <!-- 5. Анімовані картки -->
+    <section>
+      <h2>4) Анімовані картки</h2>
+      <div class="card-container">
+        <article class="animated-card">
+          <div class="card-image"></div>
+          <div class="card-content">
+            <h3 class="card-title">Картка №1</h3>
+            <p>Підсвічування та “shine”-ефект поверх зображення під час наведення.</p>
+          </div>
+        </article>
+
+        <article class="animated-card">
+          <div class="card-image"></div>
+          <div class="card-content">
+            <h3 class="card-title">Картка №2</h3>
+            <p>Плавний підйом та посилення тіні через <code>transform</code> і <code>transition</code>.</p>
+          </div>
+        </article>
+
+        <article class="animated-card">
+          <div class="card-image"></div>
+          <div class="card-content">
+            <h3 class="card-title">Картка №3</h3>
+            <p>Зміна кольору заголовка при наведенні.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Лоадери -->
+    <section>
+      <h2>5) Лоадери</h2>
+      <div class="loaders">
+        <div>
+          <div class="spinner" aria-label="Завантаження"></div>
+          <div style="text-align:center; margin-top:8px;"><small>Spinner</small></div>
+        </div>
+
+        <div>
+          <div class="dots-loader" aria-label="Завантаження">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <div style="text-align:center; margin-top:8px;"><small>Dots</small></div>
+        </div>
+
+        <div>
+          <div class="pulse-loader" aria-label="Завантаження"></div>
+          <div style="text-align:center; margin-top:8px;"><small>Pulse</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Ефект появи при скролі (JS додає .visible) -->
+    <section>
+      <h2>6) Поява при скролі</h2>
+      <p>Блоки нижче отримають клас <code>.visible</code>, коли з’являться у в’юпорті.</p>
+
+      <div class="animation-examples">
+        <div class="animated-box pulse-box fade-in-element">З’являюсь ✨</div>
+        <div class="animated-box rotate-box fade-in-element">З’являюсь ✨</div>
+        <div class="animated-box bounce-box fade-in-element">З’являюсь ✨</div>
+        <div class="animated-box gradient-box fade-in-element">З’являюсь ✨</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Невеликий JS для IntersectionObserver (ефект появи при скролі) -->
+  <script>
+    (function () {
+      if (!('IntersectionObserver' in window)) {
+        // Фолбек: одразу показати
+        document.querySelectorAll('.fade-in-element').forEach(el => el.classList.add('visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target); // одноразова поява
+          }
+        }
+      }, { threshold: 0.15 });
+
+      document.querySelectorAll('.fade-in-element').forEach(el => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>

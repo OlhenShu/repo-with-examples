@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CSS Grid Layout — демо</title>
+
+  <link rel="stylesheet" href="/examples/css/02-grid.css" />
+
+</head>
+<body>
+  <header>
+    <h1 style="text-align:center;margin:0 0 10px;">CSS Grid — приклади</h1>
+    <p style="text-align:center;max-width:70ch;margin:0 auto 10px;color:#555;">
+      Демонстрація базових сіток, областей (template areas), авто-розміщення, позиціювання по лініях, subgrid,
+      галереї, карток та складного макета.
+    </p>
+    <nav style="text-align:center">
+      <a href="#basic">Базовий</a> •
+      <a href="#mixed">Змішані колонки</a> •
+      <a href="#areas">Areas</a> •
+      <a href="#auto">Auto-fit/auto-fill</a> •
+      <a href="#lines">Позиціювання</a> •
+      <a href="#subgrid">Subgrid</a> •
+      <a href="#gallery">Галерея</a> •
+      <a href="#cards">Картки</a> •
+      <a href="#complex">Складний макет</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- 1. Базовий Grid контейнер -->
+    <section id="basic">
+      <h2>1) Базовий Grid контейнер (3 колонки)</h2>
+      <div class="basic-grid">
+        <div class="grid-item">1</div>
+        <div class="grid-item">2</div>
+        <div class="grid-item">3</div>
+        <div class="grid-item">4</div>
+        <div class="grid-item">5</div>
+        <div class="grid-item">6</div>
+      </div>
+    </section>
+
+    <!-- 2. Змішані колонки -->
+    <section id="mixed">
+      <h2>2) Фіксовані + гнучка колонка</h2>
+      <div class="mixed-grid">
+        <div class="grid-item item-1">200px</div>
+        <div class="grid-item item-2">1fr (гнучка)</div>
+        <div class="grid-item item-3">100px</div>
+      </div>
+    </section>
+
+    <!-- 3. Grid Template Areas -->
+    <section id="areas">
+      <h2>3) Макет із grid-template-areas</h2>
+      <div class="layout-grid">
+        <header class="header">Header</header>
+        <aside class="sidebar">Sidebar</aside>
+        <article class="main-content">
+          <h3 style="margin-top:0">Main</h3>
+          <p>Контент основної області. На мобільних — стає одноколонковим.</p>
+        </article>
+        <footer class="footer">Footer</footer>
+      </div>
+    </section>
+
+    <!-- 4. Автоматичне розміщення -->
+    <section id="auto">
+      <h2>4) Auto-fit / minmax(200px, 1fr)</h2>
+      <div class="auto-grid">
+        <div class="auto-item">A</div>
+        <div class="auto-item">B</div>
+        <div class="auto-item">C</div>
+        <div class="auto-item">D</div>
+        <div class="auto-item">E</div>
+        <div class="auto-item">F</div>
+      </div>
+    </section>
+
+    <!-- 5. Позиціювання по лініях -->
+    <section id="lines">
+      <h2>5) Позиціювання по лініях (grid-column / grid-row)</h2>
+      <div class="positioned-grid">
+        <div class="positioned-item-1">1: col 1 / 3, row 1 / 2</div>
+        <div class="positioned-item-2">2: col 3 / 5, row 1 / 3</div>
+        <div class="positioned-item-3">3: col 1 / 3, row 2 / 4</div>
+      </div>
+    </section>
+
+    <!-- 6. Subgrid -->
+    <section id="subgrid">
+      <h2>6) Підсітка (subgrid)</h2>
+      <p style="color:#666;margin:0 0 8px;">Деякі браузери ще впроваджують <code>subgrid</code>. Найкраща підтримка — Firefox.</p>
+      <div class="subgrid-container">
+        <div class="subgrid-item">
+          <div class="grid-item">Sub A1</div>
+          <div class="grid-item">Sub A2</div>
+          <div class="grid-item">Sub A3</div>
+        </div>
+        <div class="subgrid-item">
+          <div class="grid-item">Sub B1</div>
+          <div class="grid-item">Sub B2</div>
+          <div class="grid-item">Sub B3</div>
+        </div>
+        <div class="subgrid-item">
+          <div class="grid-item">Sub C1</div>
+          <div class="grid-item">Sub C2</div>
+          <div class="grid-item">Sub C3</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Галерея зображень -->
+    <section id="gallery">
+      <h2>7) Фото-галерея</h2>
+      <div class="photo-gallery">
+        <article class="photo-item">
+          <div class="photo-placeholder">Фото 1</div>
+          <div class="photo-info">
+            <div class="photo-title">Осінній ранок</div>
+            <p class="photo-description">М’яке світло й туман.</p>
+          </div>
+        </article>
+        <article class="photo-item">
+          <div class="photo-placeholder">Фото 2</div>
+          <div class="photo-info">
+            <div class="photo-title">Міський ритм</div>
+            <p class="photo-description">Лінії та геометрія.</p>
+          </div>
+        </article>
+        <article class="photo-item">
+          <div class="photo-placeholder">Фото 3</div>
+          <div class="photo-info">
+            <div class="photo-title">Гори</div>
+            <p class="photo-description">Свіже повітря і тиша.</p>
+          </div>
+        </article>
+        <article class="photo-item">
+          <div class="photo-placeholder">Фото 4</div>
+          <div class="photo-info">
+            <div class="photo-title">Море</div>
+            <p class="photo-description">Хвилі та горизонт.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8. Картки -->
+    <section id="cards">
+      <h2>8) Картки різних розмірів</h2>
+      <div class="card-grid">
+        <article class="card featured">
+          <div class="card-header">Featured</div>
+          <div class="card-body">
+            <h3 class="card-title">Розширена картка</h3>
+            <p class="card-text">Займає дві колонки на широких екранах.</p>
+          </div>
+          <div class="card-footer">Додаткова інформація</div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">Card A</div>
+          <div class="card-body">
+            <h3 class="card-title">Заголовок A</h3>
+            <p class="card-text">Короткий опис.</p>
+          </div>
+          <div class="card-footer">Футер</div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">Card B</div>
+          <div class="card-body">
+            <h3 class="card-title">Заголовок B</h3>
+            <p class="card-text">Короткий опис.</p>
+          </div>
+          <div class="card-footer">Футер</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 10. Складна сітка -->
+    <section id="complex">
+      <h2>9) Складна сітка з різними областями</h2>
+      <div class="complex-grid">
+        <div class="complex-nav">Навігація</div>
+        <div class="complex-aside-left">Left Aside</div>
+        <div class="complex-main">Main</div>
+        <div class="complex-aside-right">Right Aside</div>
+        <div class="complex-content" style="text-align:center">
+          <div>
+            <h3 style="margin:0 0 6px;">Контент</h3>
+            <p style="margin:0;color:#555;">Тут може бути стаття, список або картки.</p>
+          </div>
+        </div>
+        <div class="complex-footer">Футер</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer style="text-align:center;color:#666;margin-top:20px;">
+    <small>&copy; 2025 Grid Demo</small>
+  </footer>
+</body>
+</html>

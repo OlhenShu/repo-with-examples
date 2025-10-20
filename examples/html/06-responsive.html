@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Адаптивний дизайн — демо</title>
+
+
+  <link rel="stylesheet" href="/examples/css/03-responsive.css" />
+
+</head>
+<body>
+  <!-- Навігація -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a class="logo" href="#">Brand</a>
+
+      <!-- Кнопка-гамбургер (показується на мобільних) -->
+      <button class="hamburger" id="hamburger" aria-label="Перемкнути меню" aria-expanded="false" aria-controls="main-menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-menu" id="main-menu" role="menu">
+        <li role="none"><a class="nav-link" role="menuitem" href="#hero">Головна</a></li>
+        <li role="none"><a class="nav-link" role="menuitem" href="#features">Можливості</a></li>
+        <li role="none"><a class="nav-link" role="menuitem" href="#video">Відео</a></li>
+        <li role="none"><a class="nav-link" role="menuitem" href="#table">Таблиця</a></li>
+        <li role="none"><a class="nav-link" role="menuitem" href="#contacts">Контакти</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Герой-блок -->
+    <section id="hero" class="container" style="padding:2rem 0 0;">
+      <h1>Адаптивний дизайн та медіа-запити</h1>
+      <p style="text-align:center; max-width:60ch; margin:0 auto 1.5rem;">
+        Ця сторінка демонструє адаптивні заголовки, навігацію з гамбургером, грід-сітку карток,
+        флекс-контейнери, відео з фіксованим співвідношенням сторін, адаптивні кнопки та таблицю.
+      </p>
+      <div style="text-align:center;">
+        <a href="#features" class="button">Подивитися приклади</a>
+        <a href="#contacts" class="button secondary">Зв’язатися</a>
+      </div>
+    </section>
+
+    <!-- Контентна сітка (Grid) -->
+    <section id="features" class="container">
+      <h2>Контентна сітка (CSS Grid)</h2>
+      <div class="content-grid">
+        <article class="content-card">
+          <img class="responsive-image" src="https://picsum.photos/600/360?random=1" alt="Зображення прикладу 1" />
+          <h3>Картка №1</h3>
+          <p>Сітка будується з використанням <code>repeat(auto-fit/auto-fill)</code> та <code>minmax()</code>, щоб колонки адаптувалися до ширини екрана.</p>
+          <a class="button" href="#">Детальніше</a>
+        </article>
+
+        <article class="content-card">
+          <img class="responsive-image" src="https://picsum.photos/600/360?random=2" alt="Зображення прикладу 2" />
+          <h3>Картка №2</h3>
+          <p>Картки мають плавну тінь і легке підняття при наведенні курсором завдяки <code>transform</code> та <code>transition</code>.</p>
+          <a class="button secondary" href="#">Читати</a>
+        </article>
+
+        <article class="content-card">
+          <img class="responsive-image" src="https://picsum.photos/600/360?random=3" alt="Зображення прикладу 3" />
+          <h3>Картка №3</h3>
+          <p>Заголовки та кнопки використовують <code>clamp()</code> для адаптивних розмірів шрифтів та відступів.</p>
+          <a class="button" href="#">Переглянути</a>
+        </article>
+
+        <article class="content-card">
+          <img class="responsive-image" src="https://picsum.photos/600/360?random=4" alt="Зображення прикладу 4" />
+          <h3>Картка №4</h3>
+          <p>Зображення масштабуються по ширині батьківського контейнера (<code>width:100%</code>), зберігаючи пропорції.</p>
+          <a class="button secondary" href="#">Докладніше</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Відео 16:9 -->
+    <section id="video" class="container">
+      <h2>Адаптивне відео (16:9)</h2>
+      <div class="video-container" aria-label="Відео-програвач">
+        <iframe
+          src="https://www.youtube.com/embed/2IV08sP9m3U"
+          title="Демонстраційне відео"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div>
+        <a class="button" href="#">Завантажити матеріали</a>
+        <a class="button secondary" href="#">Інструкція</a>
+      </div>
+    </section>
+
+    <!-- Флекс-контейнери -->
+    <section class="container">
+      <h2>Флекс-контейнери</h2>
+      <div class="flex-container">
+        <div class="flex-item">
+          <h3>Блок 1</h3>
+          <p>Елементи переносяться завдяки <code>flex-wrap: wrap</code> і мають мінімальну ширину.</p>
+        </div>
+        <div class="flex-item">
+          <h3>Блок 2</h3>
+          <p>На вузьких екранах вони стають стовпчиком (див. медіа-запити).</p>
+        </div>
+        <div class="flex-item">
+          <h3>Блок 3</h3>
+          <p>Кожен блок має уніфіковані падінги й заокруглення для чистої візуальної ієрархії.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Адаптивна таблиця -->
+    <section id="table" class="container">
+      <h2>Адаптивна таблиця</h2>
+      <div class="table-container" role="region" aria-label="Горизонтальна прокрутка таблиці">
+        <table class="responsive-table">
+          <thead>
+            <tr>
+              <th>Курс</th>
+              <th>Рівень</th>
+              <th>Тривалість</th>
+              <th>Формат</th>
+              <th>Початок</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Frontend Fundamentals</td>
+              <td>Початковий</td>
+              <td>6 тижнів</td>
+              <td>Онлайн</td>
+              <td>Листопад</td>
+            </tr>
+            <tr>
+              <td>Advanced CSS &amp; Layouts</td>
+              <td>Середній</td>
+              <td>4 тижні</td>
+              <td>Офлайн</td>
+              <td>Грудень</td>
+            </tr>
+            <tr>
+              <td>React &amp; Performance</td>
+              <td>Середній/Просунутий</td>
+              <td>5 тижнів</td>
+              <td>Онлайн</td>
+              <td>Січень</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="button-group">
+        <button class="button">Експортувати</button>
+        <button class="button secondary">Поділитися</button>
+      </div>
+    </section>
+
+    <!-- Контакти / футер-контент -->
+    <section id="contacts" class="container" style="padding-bottom:4rem;">
+      <h2>Контакти</h2>
+      <p>Питання щодо матеріалів або програми курсу? Напиши нам:</p>
+      <p><a class="button" href="mailto:info@example.com">info@example.com</a></p>
+    </section>
+  </main>
+
+  <footer style="padding:2rem 0; background:#f4f6f8;">
+    <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem;">
+      <small>&copy; 2025 Brand. Усі права захищені.</small>
+      <nav aria-label="Нижня навігація">
+        <a class="button secondary" href="#">Політика конфіденційності</a>
+        <a class="button secondary" href="#">Умови користування</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Невеликий JS для перемикання мобільного меню -->
+  <script>
+    (function () {
+      const hamburger = document.getElementById('hamburger');
+      const menu = document.getElementById('main-menu');
+
+      function toggleMenu() {
+        const isActive = menu.classList.toggle('active');
+        hamburger.classList.toggle('active', isActive);
+        hamburger.setAttribute('aria-expanded', String(isActive));
+        // Після відкриття — фокус на перший пункт
+        if (isActive) {
+          const firstLink = menu.querySelector('.nav-link');
+          firstLink && firstLink.focus();
+        }
+      }
+
+      hamburger.addEventListener('click', toggleMenu);
+
+      // Закривати меню при натисканні на посилання (на мобільних)
+      menu.addEventListener('click', (e) => {
+        if (e.target.classList.contains('nav-link')) {
+          menu.classList.remove('active');
+          hamburger.classList.remove('active');
+          hamburger.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Закриття меню клавішею Esc
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu.classList.contains('active')) {
+          menu.classList.remove('active');
+          hamburger.classList.remove('active');
+          hamburger.setAttribute('aria-expanded', 'false');
+          hamburger.focus();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
